@@ -1,0 +1,2 @@
+<%- include('head') %><div class="box"><h1>Edit product</h1><form method="POST" action="/products/<%= product._id %>?_method=PUT">
+<input name="name" value="<%= product.name %>" required><input name="price" type="number" value="<%= product.price %>" required><textarea name="description" rows="3" required><%= product.description %></textarea><button>Update</button></form></div></div></body></html>

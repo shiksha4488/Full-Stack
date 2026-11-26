@@ -1,0 +1,5 @@
+<%- include('head') %><div class="box" style="max-width:480px"><h1>Payment</h1><p>Amount payable: <b>₹<%= total %></b></p>
+<% if(error){ %><p style="color:#b00020"><%= error %></p><% } %>
+<form method="POST" action="/pay"><input name="name" placeholder="Full name" required><textarea name="address" placeholder="Delivery address" rows="2" required></textarea>
+<input name="card" placeholder="Card number (16 digits)" required><input name="cvv" placeholder="CVV (3 digits)" required><button>Pay ₹<%= total %></button></form>
+<small>Demo gateway: any 16-digit card works unless it starts with 0000.</small></div></div></body></html>

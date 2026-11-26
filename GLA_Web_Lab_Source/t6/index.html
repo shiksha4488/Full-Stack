@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random Jokes</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#8e1b1b,#2c3e50);font-family:system-ui,sans-serif}
+.card{background:#fff;width:min(92%,520px);padding:30px;border-radius:16px;text-align:center;box-shadow:0 12px 40px #0006}
+h1{margin:0 0 6px;color:#8e1b1b}.setup{font-size:20px;font-weight:600;margin:22px 0 10px}.punch{font-size:18px;color:#2c3e50;min-height:28px}
+button{background:#8e1b1b;color:#fff;border:0;padding:10px 22px;border-radius:8px;font-size:16px;cursor:pointer;margin:6px}
+</style></head><body>
+<div class="card"><img src="gla-logo.png" height="60"><h1>😂 Random Joke</h1><small>GLA University · API demo</small>
+<p class="setup" id="setup">Click the button to get a joke!</p><p class="punch" id="punch"></p>
+<button id="next">New Joke</button><button id="reveal">Show punchline</button></div>
+<script>
+const API="https://official-joke-api.appspot.com/random_joke";let current=null;
+async function load(){
+  document.getElementById("setup").textContent="Loading...";document.getElementById("punch").textContent="";
+  try{const r=await fetch(API);if(!r.ok)throw new Error(r.status);current=await r.json();
+    document.getElementById("setup").textContent=current.setup;}
+  catch(e){document.getElementById("setup").textContent="Could not load a joke. Try again.";}
+}
+document.getElementById("next").onclick=load;
+document.getElementById("reveal").onclick=()=>{if(current)document.getElementById("punch").textContent=current.punchline};
+load();
+</script></body></html>

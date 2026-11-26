@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Products</title><link rel="stylesheet" href="style.css"></head><body>
+<nav><span class="brand"><img src="/gla-logo.png" height="34" style="vertical-align:middle;margin-right:8px"> Products (client-side rendering)</span></nav>
+<div class="wrap"><div class="box"><h3>Add a product</h3>
+<form id="form"><input name="name" placeholder="Name" required><input name="price" type="number" placeholder="Price" required>
+<input name="rating" type="number" step="0.1" min="0" max="5" placeholder="Rating (0-5)" required><button>Add product</button></form></div>
+<div class="grid" id="list"></div></div>
+<script src="app.js"></script></body></html>

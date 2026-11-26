@@ -1,0 +1,4 @@
+<%- include('head') %><% if(success){ %><div class="ok">✅ Payment successful! Your order has been placed.</div><% } %><h1>My orders</h1>
+<% if(!orders.length){ %><div class="box">No orders yet.</div><% } %>
+<% orders.forEach(o=>{ %><div class="box"><b>Order <%= o.paymentId %></b> · <%= o.status %> · <%= new Date(o.createdAt).toLocaleString() %><br>
+Ship to: <%= o.customer %>, <%= o.address %><ul><% o.items.forEach(i=>{ %><li><%= i.name %> × <%= i.qty %> — ₹<%= i.price*i.qty %></li><% }) %></ul><b>Total: ₹<%= o.total %></b></div><% }) %></div></body></html>

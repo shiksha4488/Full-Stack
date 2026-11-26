@@ -1,0 +1,11 @@
+<%- include('head') %><h1>Seller master panel</h1>
+<div class="box"><h3><%= edit ? 'Edit product' : 'Add new product' %></h3>
+<form method="POST" action="<%= edit ? '/seller/products/'+edit._id : '/seller/products' %>">
+<input name="name" placeholder="Name" value="<%= edit ? edit.name : '' %>" required><input name="price" type="number" placeholder="Price" value="<%= edit ? edit.price : '' %>" required>
+<input name="description" placeholder="Description" value="<%= edit ? edit.description : '' %>"><input name="emoji" placeholder="Emoji icon" value="<%= edit ? edit.emoji : '' %>">
+<input name="stock" type="number" placeholder="Stock" value="<%= edit ? edit.stock : 10 %>"><button><%= edit ? 'Save changes' : 'Add product' %></button></form></div>
+<h3>Products</h3><table><tr><th></th><th>Name</th><th>Price</th><th>Stock</th><th></th></tr>
+<% products.forEach(p=>{ %><tr><td><%= p.emoji %></td><td><%= p.name %></td><td>₹<%= p.price %></td><td><%= p.stock %></td><td><a class="btn" href="/seller/products/<%= p._id %>/edit">Edit</a></td></tr><% }) %></table>
+<h3>All orders</h3><table><tr><th>Payment ID</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+<% orders.forEach(o=>{ %><tr><td><%= o.paymentId %></td><td><%= o.customer %></td><td>₹<%= o.total %></td><td><%= o.status %></td></tr><% }) %></table>
+<form method="POST" action="/seller/logout" style="margin-top:14px"><button class="sec">Logout</button></form></div></body></html>

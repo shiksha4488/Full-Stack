@@ -1,0 +1,6 @@
+{
+  "name": "GLA University BCA Alumni Portal",
+  "description": "An alumni web portal providing placement history, alumni profiles, salary packages, and career information for BCA students at GLA University Mathura.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

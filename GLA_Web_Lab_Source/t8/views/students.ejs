@@ -1,0 +1,4 @@
+<%- include('partials/header') %><div class="box"><h1>Students</h1>
+<table><tr><th>#</th><th>Name</th><th>Course</th></tr><% students.forEach((s,i)=>{ %><tr><td><%= i+1 %></td><td><%= s.name %></td><td><%= s.course %></td></tr><% }) %></table></div>
+<div class="box"><h3>Add student</h3><form method="POST" action="/students"><input name="name" placeholder="Name" required><input name="course" placeholder="Course" required><button>Add</button></form></div>
+<%- include('partials/footer') %>

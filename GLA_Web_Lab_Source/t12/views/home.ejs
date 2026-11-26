@@ -1,0 +1,3 @@
+<%- include('head') %><h1>All products</h1><div class="grid">
+<% products.forEach(p=>{ %><div class="box"><div class="pic"><%= p.emoji %></div><h3><%= p.name %></h3><p><%= p.description %></p><p><b>₹<%= p.price %></b></p>
+<form method="POST" action="/cart/add/<%= p._id %>"><button>Add to cart</button></form></div><% }) %></div></div></body></html>

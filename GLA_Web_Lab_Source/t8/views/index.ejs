@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+<div class="box"><h1>Welcome to the Express + EJS app</h1><p>This app has 7 routes using both GET and POST requests, rendered with the EJS template engine.</p></div>
+<div class="box"><h3>Routes</h3><table><tr><th>Method</th><th>Path</th><th>Purpose</th></tr>
+<tr><td>GET</td><td>/</td><td>Home page</td></tr><tr><td>GET</td><td>/about</td><td>About page</td></tr>
+<tr><td>GET</td><td>/contact</td><td>Contact form</td></tr><tr><td>POST</td><td>/contact</td><td>Submit contact form</td></tr>
+<tr><td>GET</td><td>/students</td><td>List students</td></tr><tr><td>POST</td><td>/students</td><td>Add a student</td></tr>
+<tr><td>GET</td><td>/messages</td><td>List messages</td></tr></table></div>
+<%- include('partials/footer') %>

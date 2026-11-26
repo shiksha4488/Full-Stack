@@ -1,0 +1,3 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GLA Shop</title><link rel="stylesheet" href="/style.css"></head><body>
+<nav><span class="brand"><img src="/gla-logo.png" height="34" style="vertical-align:middle;margin-right:8px"> GLA Shop</span><a href="/">Products</a><a href="/cart">Cart (<%= cartCount %>)</a><a href="/orders">My orders</a>
+<% if(isSeller){ %><a href="/seller">Seller panel</a><% } else { %><a href="/seller/login">Seller login</a><% } %></nav><div class="wrap" style="max-width:1000px">

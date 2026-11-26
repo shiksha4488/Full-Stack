@@ -1,0 +1,5 @@
+<%- include('head') %><h1>Products</h1>
+<table><tr><th>ID</th><th>Name</th><th>Price (₹)</th><th>Description</th><th>Actions</th></tr>
+<% products.forEach(p=>{ %><tr><td><small><%= String(p._id).slice(-6) %></small></td><td><%= p.name %></td><td><%= p.price %></td><td><%= p.description %></td>
+<td><a class="btn sec" href="/products/<%= p._id %>">View</a> <a class="btn" href="/products/<%= p._id %>/edit">Edit</a>
+<form class="inline" method="POST" action="/products/<%= p._id %>?_method=DELETE"><button class="sec">Delete</button></form></td></tr><% }) %></table></div></body></html>

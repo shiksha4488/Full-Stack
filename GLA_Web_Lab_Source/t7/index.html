@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>University Finder</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f5fa;color:#1d2136}
+header{background:#8e1b1b;color:#fff;padding:18px 24px}main{max-width:960px;margin:20px auto;padding:0 16px}
+form{display:flex;gap:8px;margin-bottom:16px}input{flex:1;padding:10px;border:1px solid #c9cde0;border-radius:8px;font-size:16px}
+button{background:#8e1b1b;color:#fff;border:0;padding:10px 20px;border-radius:8px;font-size:16px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden}th,td{padding:10px;border-bottom:1px solid #e3e5ee;text-align:left}th{background:#eef0f8}
+#status{margin:10px 0;color:#556}a{color:#8e1b1b}
+</style></head><body>
+<header><img src="gla-logo.png" height="44" style="float:left;margin-right:12px"><h2 style="margin:0">University Finder</h2><small>Search universities by country</small></header>
+<main><form id="f"><input id="country" placeholder="Enter a country, e.g. India" required><button>Search</button></form>
+<div id="status"></div>
+<table id="t" hidden><thead><tr><th>#</th><th>University</th><th>Website</th><th>State</th></tr></thead><tbody></tbody></table></main>
+<script>
+const f=document.getElementById("f"),st=document.getElementById("status"),t=document.getElementById("t"),tb=t.querySelector("tbody");
+f.onsubmit=async e=>{e.preventDefault();const c=document.getElementById("country").value.trim();
+  st.textContent="Loading...";t.hidden=true;tb.innerHTML="";
+  try{const r=await fetch("https://universities.hipolabs.com/search?country="+encodeURIComponent(c));
+    const data=await r.json();
+    if(!data.length){st.textContent="No universities found for \""+c+"\".";return}
+    st.textContent=data.length+" universities found in "+c;
+    data.forEach((u,i)=>{const tr=document.createElement("tr");
+      const site=(u.web_pages&&u.web_pages[0])||"";
+      tr.innerHTML=`<td>${i+1}</td><td></td><td>${site?`<a target="_blank" rel="noopener" href="${site}">${site}</a>`:"-"}</td><td></td>`;
+      tr.children[1].textContent=u.name;tr.children[3].textContent=u["state-province"]||"N/A";tb.append(tr)});
+    t.hidden=false;
+  }catch(err){st.textContent="Error fetching data. Please try again."}
+};
+</script></body></html>

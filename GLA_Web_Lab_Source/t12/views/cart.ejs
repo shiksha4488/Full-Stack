@@ -1,0 +1,6 @@
+<%- include('head') %><h1>Your cart</h1>
+<% if(!items.length){ %><div class="box">Your cart is empty. <a href="/">Shop now</a></div><% } else { %>
+<table><tr><th></th><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+<% items.forEach(i=>{ %><tr><td><%= i.emoji %></td><td><%= i.name %></td><td>₹<%= i.price %></td><td><%= i.qty %></td><td>₹<%= i.price*i.qty %></td>
+<td><form class="inline" method="POST" action="/cart/remove/<%= i.productId %>"><button class="sec">Remove</button></form></td></tr><% }) %>
+<tr><td colspan="4"><b>Total</b></td><td colspan="2"><b>₹<%= total %></b></td></tr></table><p><a class="btn" href="/checkout">Proceed to payment</a></p><% } %></div></body></html>
